@@ -2,6 +2,8 @@
 
 The goal is a functional replacement for the missing right footpad on a Burton Step On Men's XL binding. Use the intact left footpad as the reference for cushioning and fit. Confirm mounting details on the right frame.
 
+**Binding identification:** Burton Step On Men's XL, right binding; order/model reference `17283106_002-R1_XL` (purchased January 2025). XL size: US 14–15, UK 13–14, EU 47–48, CM 32–33. The separate replacement footpad SKU has not been confirmed.
+
 **The v0.5 fit frame and v0.4 footpad are for bench comparison only.** Keep the printed parts off the slopes. Do not load the binding or insert a boot with the prototype installed. Cold compression, retention and release have yet to be verified.
 
 ## Print shop package · v0.5
