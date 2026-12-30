@@ -4,24 +4,32 @@ The goal is a functional replacement for the missing right footpad on a Burton S
 
 **The v0.5 fit frame and v0.4 footpad are for bench comparison only.** Keep the printed parts off the slopes. Do not load the binding or insert a boot with the prototype installed. Cold compression, retention and release have yet to be verified.
 
-## What to print first
+## Print shop package · v0.5
 
-Use [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a) TPU for the samples and frame. Confirm the grade with the shop. Use millimetres and 100% scale throughout.
+**[Download the print shop ZIP](cad/Burton-XL-v0.5-TPU95A-100pct.zip?raw=true)** with Serbian instructions, two dimensioned drawings and four STL files. Please quote A and B separately. Wait for confirmation before printing either set.
 
-| Samples | Quantity | Slicer settings |
-| --- | ---: | --- |
-| [Small clip trials 1–3](cad/kit/README.md#identify-the-samples) with 4.0, 4.2 and 4.4 mm throats | One of each | 100% infill, flat back down, pocket up |
-| [40 × 40 × 8 mm compression sample](cad/material-tests/compression-40x40x8mm.stl) | Three copies of the same STL | Flat, one each at 30% gyroid, 60% gyroid and 100% solid |
+Use **100% infill** for all four parts. Print in millimetres at 100% scale, with the flat back down and the openings and hooks facing up. Keep the supplied orientation and do not mirror the models. The preferred material is [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a). Confirm any substitute before printing.
 
-Keep orientation consistent within each set. Use the same spool, printer, wall count, top and bottom thickness, and layer height. Check the sliced layers, including the core. Label the samples separately and save the slicer project as 3MF. The STL and STEP files carry geometry only.
+| Stage | Parts | When to print |
+| --- | --- | --- |
+| A · Clip trials | One each of the [4.0, 4.2 and 4.4 mm samples](cad/kit/README.md#identify-the-samples), each 21 × 11 × 8.5 mm | First, after order confirmation |
+| B · Fit frame | One [six-point frame](cad/kit/test-prints/04-six-point-frame.stl), 183 × 104.9 × 16 mm | Only after the 4.2 mm sample fits and the frame is approved separately |
+
+The 0.2 mm differences between openings are intentional. Check the 0.8 mm retaining lip and hook overhangs in the slicer. Keep the openings clear and report achievable tolerances. Use the same spool, printer, wall count, top and bottom thickness, and layer height. Save the slicer project as 3MF or record the settings. The STL and STEP files carry geometry only.
 
 ## One-piece fit check · v0.5
 
-Print one [six-point frame STL](cad/kit/test-prints/04-six-point-frame.stl) for the right binding. It joins the four active clip pockets and both heel hooks at their full-model spacing. The [dimensioned view](cad/kit/Frame.png) shows the print orientation. Use 100% scale and solid infill. Keep the flat back down, hooks and pockets up. Check the hook overhangs in the slicer.
+The frame joins four active clip pockets and both heel hooks at their full-model spacing. The [dimensioned view](cad/kit/Frame.png) shows the print orientation. Follow the [frame instructions](cad/kit/README.md) to compare all six positions together. If the two-notch 4.2 mm sample fails, review the geometry before ordering the frame.
 
-Use the [frame instructions](cad/kit/README.md) to compare all six positions together. The frame uses the 4.2 mm throat from the two-notch sample. If that sample fails, review the pocket geometry before printing the frame.
+## Full footpad · future prototype
 
-## Snow, frost and compression checks
+The first full-size bench prototype is planned at **100% infill**, subject to the fit checks. The full pad and compression blocks are outside the current quote. Solid infill alone cannot establish cushioning, cold performance or safe boot engagement and release.
+
+## Optional future experiments
+
+### Compression, snow and frost
+
+To compare cushioning later, print the [40 × 40 × 8 mm block](cad/material-tests/compression-40x40x8mm.stl) flat three times, once each at 30% gyroid, 60% gyroid and 100% solid. Keep all other settings consistent and label each sample.
 
 These are proposed comparisons. No physical results are available yet. Rider mass alone cannot determine infill. Compare how much thickness each sample loses under the same pressure and how well it recovers.
 
@@ -36,7 +44,7 @@ The [v0.4 STEP](cad/kit/03-reference-only.step) has five blind pockets opening u
 
 Solid infill reduces internal void space. [Gaps between printed strands can still admit water](https://www.actamechanica.sk/pdfs/ams/2023/01/07.pdf). [Burton explains how ice on the footbed can affect heel engagement](https://www.burton.com/en-us/blogs/the-burton-blog/burton-step-on-heel-lift). Check the boot contact surface for buildup independently of infill.
 
-## Full-size options after the sample checks
+### Variable infill for comparison
 
 Compare a **100% solid one-piece pad** with a **variable-infill pad** if the sample results warrant it. Both options still need validation. For the variable option, start with the following [slicer modifiers](https://help.prusa3d.com/article/modifiers_1767).
 
@@ -52,7 +60,7 @@ Check in the layer preview that the reinforcement surrounds each pocket without 
 ## Reference files
 
 - [Section drawing](cad/kit/Guide.png) and [editable CadQuery model](cad/kit/right_footbed.py)
-- [v0.5 geometry kit](cad/Step-On-XL-right-fit-check.zip) — download the [compression STL](cad/material-tests/compression-40x40x8mm.stl) separately.
+- [v0.5 geometry kit](cad/Step-On-XL-right-fit-check.zip) with CAD sources, reference models and older gauges for design work.
 
 ## Background
 
