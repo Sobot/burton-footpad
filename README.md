@@ -2,18 +2,24 @@
 
 The goal is a functional replacement for the missing right footpad on a Burton Step On Men's XL binding. Use the intact left footpad as the reference for cushioning and fit. Confirm mounting details on the right frame.
 
-**v0.4 is for bench comparison only.** Keep the printed parts off the slopes. Do not load the binding or insert a boot with the prototype installed. Cold compression, retention and release have yet to be verified.
+**The v0.5 fit frame and v0.4 footpad are for bench comparison only.** Keep the printed parts off the slopes. Do not load the binding or insert a boot with the prototype installed. Cold compression, retention and release have yet to be verified.
 
 ## What to print first
 
-Use [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a) TPU for both sets. Confirm the grade with the shop. Use millimetres and 100% scale throughout.
+Use [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a) TPU for the samples and frame. Confirm the grade with the shop. Use millimetres and 100% scale throughout.
 
 | Samples | Quantity | Slicer settings |
 | --- | ---: | --- |
-| [Clip trials](cad/kit/test-prints/) with 4.0, 4.2 and 4.4 mm throats | One of each | 100% infill, flat back down, pocket up |
+| [Small clip trials 1–3](cad/kit/README.md#identify-the-samples) with 4.0, 4.2 and 4.4 mm throats | One of each | 100% infill, flat back down, pocket up |
 | [40 × 40 × 8 mm compression sample](cad/material-tests/compression-40x40x8mm.stl) | Three copies of the same STL | Flat, one each at 30% gyroid, 60% gyroid and 100% solid |
 
 Keep orientation consistent within each set. Use the same spool, printer, wall count, top and bottom thickness, and layer height. Check the sliced layers, including the core. Label the samples separately and save the slicer project as 3MF. The STL and STEP files carry geometry only.
+
+## One-piece fit check · v0.5
+
+Print one [six-point frame STL](cad/kit/test-prints/04-six-point-frame.stl) for the right binding. It joins the four active clip pockets and both heel hooks at their full-model spacing. The [dimensioned view](cad/kit/Frame.png) shows the print orientation. Use 100% scale and solid infill. Keep the flat back down, hooks and pockets up. Check the hook overhangs in the slicer.
+
+Use the [frame instructions](cad/kit/README.md) to compare all six positions together. The frame uses the 4.2 mm throat from the two-notch sample. If that sample fails, review the pocket geometry before printing the frame.
 
 ## Snow, frost and compression checks
 
@@ -46,7 +52,7 @@ Check in the layer preview that the reinforcement surrounds each pocket without 
 ## Reference files
 
 - [Section drawing](cad/kit/Guide.png) and [editable CadQuery model](cad/kit/right_footbed.py)
-- [v0.4 geometry kit](cad/Step-On-XL-right-fit-check.zip) — download the [compression STL](cad/material-tests/compression-40x40x8mm.stl) separately.
+- [v0.5 geometry kit](cad/Step-On-XL-right-fit-check.zip) — download the [compression STL](cad/material-tests/compression-40x40x8mm.stl) separately.
 
 ## Background
 

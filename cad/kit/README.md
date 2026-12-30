@@ -1,6 +1,23 @@
-# Right XL footbed · fit check v0.4
+# Right XL footbed · fit check v0.5
 
-**Start with the three small STLs in [test-prints](test-prints/).** Use the same printer, material and settings for all three. Only use them for unloaded comparison. Avoid forcing the samples onto a working binding. Use a spare or replica tab for snap tests. Do not ride with these parts.
+**Start with [the three small clip trials](#identify-the-samples).** Use the same printer, material and settings for all three. Only use them for unloaded comparison. Avoid forcing the samples onto a working binding. Use a spare or replica tab for snap tests. Do not ride with these parts.
+
+## Six-point frame
+
+[Print one frame](test-prints/04-six-point-frame.stl) · [Inspect the STEP](04-six-point-frame.step) · [Edit the source](fit_frame.py)
+
+![Six active mounting points in print orientation](Frame.png)
+
+The v0.5 frame checks the relative positions of all six mounts without printing the whole pad. It uses the same 4.2 mm throat as trial 2. The three front pockets catch toward the toe. The active inner pocket catches toward the heel. The unused fifth position is omitted. Both heel hooks retain the estimated profile from the v0.4 full pad. The hook shape and projection still need a physical check.
+
+- **Print** one copy in Filaflex 95A TPU at 100% scale and 100% infill. Use the same settings as the pocket trials. The STL is already flat on its back. Both hooks and all four openings face up. Inspect the overhangs at each hook and lip in the slicer. Keep the openings clear.
+- **Orient** the STEP with toe toward +Y and hooks down. The STL is rotated 180° about Y to print. Turn it over along its length for comparison. Do not mirror it.
+- **Measure** the printed frame relaxed on a flat surface. Check that the anchors are 68 mm apart and the outer pockets 83 mm apart across the foot. From the anchor centreline, measure along the foot to the inner pocket (129 mm), angled pair (162 mm) and centre toe pocket (169 mm). These are projected centre distances in the model.
+- **Compare** all six positions together on the unloaded right frame without stretching or pressing. Record gaps or interference. Stop if any position needs force. Use only spare or replica mounts for snap tests.
+
+The overall print envelope is 183 × 104.9 × 16 mm. The two rails and crossbars are 8 mm wide and 5 mm thick, recessed 3 mm from the mounting surface. The 8 mm pads carry the pockets and the two 8 mm projecting hooks. There is no separate hinge. The open frame cannot reproduce the full footpad’s stiffness, cushioning or retention under load.
+
+## Full pad and individual clip trials · v0.4
 
 ![Toe slot locations and a cross section of the middle trial](Guide.png)
 
@@ -26,11 +43,12 @@ The original 01 and 02 STLs are alignment gauges with oversized 16 × 8 mm windo
 
 ## Rebuild and verify
 
-Use Python with CadQuery 2.7.0 in this directory. Regeneration overwrites the reference STEP and three trial STLs. The guide and older gauges are static.
+Use Python with CadQuery 2.7.0 in this directory. Run the first command to rebuild the frame STEP and STL. The second regenerates the full reference STEP and three small trials. These commands replace their exports. The illustrations and older gauges are static.
 
 ```sh
+python fit_frame.py
 python right_footbed.py
-python -m unittest -v test_exports
+python -m unittest -v test_frame test_exports
 ```
 
-The tests reopen the STEP, check each pocket and inspect the binary STL meshes and notch counts. The expected dimensions describe v0.4. The local X axis follows the slot length. Positive Y points toward the toe before slot rotation. WALLS controls each lip direction. LIP is a separate heel-anchor parameter.
+Tests compare solid geometry at each of the six mounts against the full STEP and check the exported STL mesh, orientation, trial features and window clearance. The local X axis follows the slot length. Positive Y points toward the toe before slot rotation. WALLS controls each lip direction. LIP is a separate heel-anchor parameter.
