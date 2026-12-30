@@ -1,23 +1,38 @@
 # Burton Step On XL right footpad
 
-This private workspace documents a replacement footpad study for the Burton Step On Men's XL right binding.
+The goal is a functional replacement for the missing right footpad on a Burton Step On Men's XL binding. Use the intact left footpad as the reference for cushioning and fit. Confirm mounting details on the right frame.
 
-**Unloaded bench checks only.** The printed geometry has no riding approval. Physical engagement, cold performance, boot fit and release remain unverified.
+**v0.4 is for bench comparison only.** Keep the printed parts off the slopes. Do not load the binding or insert a boot with the prototype installed. Cold compression, retention and release have yet to be verified.
 
-## Current model · v0.4
+## What to print first
 
-- [Three single-clip test prints](cad/kit/test-prints/) with 4.0, 4.2 and 4.4 mm openings at the narrowest point.
-- [Dimensions and print instructions](cad/kit/README.md) and [section drawing](cad/kit/Guide.png).
-- [Full reference STEP](cad/kit/03-reference-only.step) and [editable CadQuery model](cad/kit/right_footbed.py).
-- [Download the complete kit](cad/Step-On-XL-right-fit-check.zip).
+Use [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a) TPU for both sets. Confirm the grade with the shop. Use millimetres and 100% scale throughout.
 
-## Proposed material and infill
+| Samples | Quantity | Slicer settings |
+| --- | ---: | --- |
+| [Clip trials](cad/kit/test-prints/) with 4.0, 4.2 and 4.4 mm throats | One of each | 100% infill, flat back down, pocket up |
+| [40 × 40 × 8 mm compression sample](cad/material-tests/compression-40x40x8mm.stl) | Three copies of the same STL | Flat, one each at 30% gyroid, 60% gyroid and 100% solid |
 
-Use [Recreus Filaflex 95A Medium-Flex](https://recreus.com/en/products/filaflex-95a) TPU for a one-piece bench prototype. Confirm the exact filament with the print shop. The 95A hardness alone does not establish performance in wet or freezing conditions. The finished part has not been tested for cold compression, clip retention or release.
+Keep orientation consistent within each set. Use the same spool, printer, wall count, top and bottom thickness, and layer height. Check the sliced layers, including the core. Label the samples separately and save the slicer project as 3MF. The STL and STEP files carry geometry only.
 
-**First print the three clip samples** at 100% scale in millimetres, with the pockets facing up. Use 100% infill in all three to match the proposed solid pocket regions. Keep all other settings identical and follow the [sample inspection instructions](cad/kit/README.md).
+## Snow, frost and compression checks
 
-For a later full-size bench comparison, try these starting settings. The full STEP remains a geometry reference.
+These are proposed comparisons. No physical results are available yet. Rider mass alone cannot determine infill. Compare how much thickness each sample loses under the same pressure and how well it recovers.
+
+1. **Dry baseline.** Check the [clip dimensions and ledges](cad/kit/README.md). Use only a spare or replica tab for snap tests. Weigh each dry compression sample and record its thickness. At about +20 °C use a flat platen, repeatable force, contact area, hold time and recovery time. Record thickness under load and after recovery. Compare with a similar flat area on the original left pad under the same gentle, non-damaging conditions. Record any differences in support or thickness.
+2. **Dry cold.** Condition the loose prints to about −20 °C and repeat the comparison while cold. Record actual sample temperature. Keep the original binding out of the freezer.
+3. **Wet freeze–thaw.** Wet the loose prints consistently, let them drain in the installed orientation and check for trapped water. Freeze to the same cold target, inspect for ice, repeat the compression check on the loose blocks, then thaw fully. Repeat for three cycles as an initial screen. After each thaw, blot and weigh the blocks, check recovery and inspect seams and clip lips. Recheck dry mass and dimensions after drying.
+4. **Stop and investigate** cracks, separated layers, trapped ice, persistent mass gain, permanent deformation or altered clearances. Record results by infill, temperature and cycle. A small block cannot establish boot engagement, release or durability. Have a qualified binding technician assess those separately before considering use.
+
+### Where water could collect
+
+The [v0.4 STEP](cad/kit/03-reference-only.step) has five blind pockets opening underneath, each 6 mm deep with a 0.8 mm lip. Inspect behind the lips, inside the unused inner pocket and around the heel anchors. A frame tab may obstruct drainage. Check the clip samples with their pockets facing down and a replica tab present. No drain holes have been added because the real clearances and contact areas are unverified.
+
+Solid infill reduces internal void space. [Gaps between printed strands can still admit water](https://www.actamechanica.sk/pdfs/ams/2023/01/07.pdf). [Burton explains how ice on the footbed can affect heel engagement](https://www.burton.com/en-us/blogs/the-burton-blog/burton-step-on-heel-lift). Check the boot contact surface for buildup independently of infill.
+
+## Full-size options after the sample checks
+
+Compare a **100% solid one-piece pad** with a **variable-infill pad** if the sample results warrant it. Both options still need validation. For the variable option, start with the following [slicer modifiers](https://help.prusa3d.com/article/modifiers_1767).
 
 | Region | Proposed slicer setting |
 | --- | --- |
@@ -26,9 +41,12 @@ For a later full-size bench comparison, try these starting settings. The full ST
 | Material around clip pockets and heel anchors | 100% solid |
 | Outer rim | Solid walls or a local 100% infill band |
 
-Set the main infill globally and use [local slicer modifiers](https://help.prusa3d.com/article/modifiers_1767) for the other regions. Keep the pocket openings clear. Check the layer preview for solid material around the catches and anchors, including where they overlap the toe ramp. The rim width and modifier boundaries still need to be chosen.
+Check in the layer preview that the reinforcement surrounds each pocket without filling the opening. The rim width and modifier boundaries remain open.
 
-The STEP and STL files contain geometry only. Save the modifiers and print settings in the chosen slicer’s 3MF project so the shop can reproduce the trial. The downloadable CAD kit does not include a slicer profile.
+## Reference files
+
+- [Section drawing](cad/kit/Guide.png) and [editable CadQuery model](cad/kit/right_footbed.py)
+- [v0.4 geometry kit](cad/Step-On-XL-right-fit-check.zip) — download the [compression STL](cad/material-tests/compression-40x40x8mm.stl) separately.
 
 ## Background
 
